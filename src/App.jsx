@@ -1,30 +1,36 @@
-import { useState } from 'react'
+//Import State Hooks & Effect Hooks from React:
+import { useState, useEffect } from 'react'
+
+//Import PCs:
+import CheckboxFilter from './presentationalComponents/checkboxFilter.jsx';
+
+//Import Mock Data:
+import searchMockData from './mockUpData/mockSearchData.jsx';
+import multSongMockData from './mockUpData/mockReturnData.jsx';
+
+//Import the CSS modules used for styling. Store the modules in (style) objects:
 import './App.css'
 //Step 12: Import Search Results & Mock Data from data(folder):
 //import searchResults from './data/searchResults.js';
 import mockData from './data/mockData.js';
 import songResults from './data/searchResults.js';
 
-//Step 21: Import Presentational Components (PC):
-import Checkboxes from './data/checkboxes.jsx';
-
-//Step 1: Main Container Component (CC) for application:
+//Container Component:
 function App() {
+  //State Hook for Presentational Component (PC) checkboxFilter:
+  //checkBox will set the search filters that will be used for SearchBar:
+  const [filterCheckbox, setFilterCheckbox] = useState([]);
 
-  //Step 2: State Hook for Checkboxes:
-  const [filters, setFilters] = useState([]);
-
-  //Step 14: Event Handler Function (EHF) for checkbox filters:
-  const handleFilters = (filter) => {
-    setFilters((prev) => [mockData[filter], ...prev]);
-    //setFilters(mockData[filter]);
-  };
+  //Event Handler (EH) (or Event Handler Function (EHF)) for PC checkboxFilter:
+  //handleCheckbox will be called in an EH Wrapper Function (handleSelect) in file: checkboxFilter.jsx to select the name[value](string) of the filter(s) selected:
+  function handleCheckbox(filter) {
+    setFilterCheckbox(searchMockData[filter]);
+  }
 
   return (
     <>
       <h1>Jammming</h1>
-      {/*Step 13 */}
-      <Checkboxes filterBy={filters} handle={handleFilters} />
+      <CheckboxFilter handleCheckbox={handleCheckbox} />
     </>
   );
 }
