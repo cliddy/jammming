@@ -12,10 +12,21 @@ function Checkboxes({ filterBy, handle }) {
     //Inside this clickHandler (the new function), nameOfCheckboxes (a const) will be set equal to target.value, making this const have a data type of string:
     //handle will be called inside clickHandler (the new function) with nameOfCheckboxes (a const) as its argument:
     function clickHandler({ target }) {
-        nameOfCheckboxes = target.value;
+        const nameOfCheckboxes = target.value;
         handle(nameOfCheckboxes);
+        //filterBy;
         //filterBy(nameOfCheckboxes);
     }
+
+
+    /*
+    //Step 25: Same as function from Step 17, but for filterBy:
+    function displayFilters() {
+        //const nameOfCheckboxes = target.value;
+        //handle(nameOfCheckboxes);
+        console.log(filterBy);
+    }
+    */
 
     //Step 18: JSX:
     return (
@@ -24,22 +35,22 @@ function Checkboxes({ filterBy, handle }) {
             <form onClick={clickHandler}>
                 {/*Step 22: checkboxes: */}
                 <input id="song" type="checkbox" name="cheBox" value="songName"></input>
-                <label for="song">Song Name</label>
+                <label htmlFor="song">Song Name</label>
                 <br></br>
                 <input id="artist" type="checkbox" name="cheBox" value="artistName"></input>
-                <label for="artist">Artist's Name</label>
+                <label htmlFor="artist">Artist's Name</label>
                 <br></br>
                 <input id="album" type="checkbox" name="cheBox" value="albumName"></input>
-                <label for="album">Album Name</label>
+                <label htmlFor="album">Album Name</label>
                 <br></br>
                 <input id="genre" type="checkbox" name="cheBox" value="genreName"></input>
-                <label for="genre">Genre Name</label>
+                <label htmlFor="genre">Genre Name</label>
                 <br></br>
                 <br></br>
                 {/*Step 23: submit: */}
                 <input type="submit" value="Search"></input>
                 {/*Step 24: Display Search Filters: */}
-                <p>Using Filters: {...filterBy}</p>
+                <p>Using Filters: {filterBy}</p>
             </form>
         </>
     );

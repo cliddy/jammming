@@ -6,4 +6,7 @@ const mockData = {
     genreName: ['Rock', 'Rap', 'Jazz', 'Pop', 'Blues', 'Classical', 'Alternative', 'Country'] //The different genres by name
 };
 
+//For testing in the terminal:
+//console.log(mockData);
+
 export default mockData;
