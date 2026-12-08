@@ -1,0 +1,4 @@
+/*Step 33: Style for the Unord List in checkboxes.jsx: */ 
+ul {
+    list-style: none;
+}

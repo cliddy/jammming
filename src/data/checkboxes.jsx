@@ -1,6 +1,9 @@
 //Step 15: Import State Hooks & Effect Hooks from React:
 import { useState, useEffect } from 'react';
 
+//Step 33: Import this file's styles from the appropriate CSS Module & store them in styles (Object):
+import styles from '../styles/checkboxes.module.css';
+
 //Step 16:
 //Presentational Component (PC) for checkboxes:
 //Uses object destructuring (OD):
@@ -12,10 +15,6 @@ function Checkboxes({ handleFilters, handleDisplay, display }) { //Attempt 2: Tr
     //Inside clickHandler (Function), nameOfCheckboxes (Constant) will be set equal to target.value, making this const have a data type of string:
     //handleFilters (Prop) will be called inside clickHandler (Function) with nameOfCheckboxes (Constant) as its argument: 
     
-    //Step 31:
-    //const [nameArr, setNameArr] = useState([]);
-
-    //const arrFiltNames = [];
     
     function clickHandler({ target }) {
         const nameOfCheckboxes = target.value;
@@ -28,7 +27,13 @@ function Checkboxes({ handleFilters, handleDisplay, display }) { //Attempt 2: Tr
         //filterBy;
         //filterBy(nameOfCheckboxes);
     }
+    
+    /*
+    //Step 31:
+    //const [nameArr, setNameArr] = useState([]);
 
+    //const arrFiltNames = [];
+    */
 
     /*
     //Step 25: Same as function from Step 17, but for filterBy:
@@ -90,8 +95,12 @@ function Checkboxes({ handleFilters, handleDisplay, display }) { //Attempt 2: Tr
                 <input type="submit" value="Search"></input>
                 {/*Step 24: Display Search Filters: */}
                 <p>Using Filters:</p> {/*{idNameArr}{filterBy}{display}{arrFiltNames}*/}
-                <ul>
-                    <li>{display}</li>
+                {/*Step 34: styles (Object) is applied with the className Attribute; to access selectors (in this case <ul>), use dot notation: */}
+                <ul className={styles.ul}>
+                    {/*Step 32: .map() (Method) is used to render a list item for each selectedFilt (selected filter) from the Current State Array: */}
+                    {display.map(selectedFilt => (
+                        <li>{selectedFilt}</li>
+                    ))}
                 </ul>
                 {/*Attempt 2 & 3: Trying to display selected filters: {display} */}
             </form>

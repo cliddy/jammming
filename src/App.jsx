@@ -20,7 +20,7 @@ function App() {
   therefore, the values from the previous Object need to be copied over when setting the next value of a state.
   This is done with Spread Syntax (...), & in this case, prev (Parameter): */
   const handleFilters = (filter) => {
-    setFilters((prev) => [mockData[filter], ...prev]);
+    setFilters((prev) => [...prev, mockData[filter]]);
     //setFilters(mockData[filter]);
   };
 
@@ -47,7 +47,7 @@ function App() {
     pass the test: keyName === key:
     This new Array is assigned as the value of selectKeyNames (Constant): */
     const selectKeyNames = keyPropertyNames.filter((keyName) => keyName === key);
-    setDisFilts((prev) => [selectKeyNames, ...prev]);
+    setDisFilts((prev) => [...prev, selectKeyNames]);
   };
   
 
