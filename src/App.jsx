@@ -1,28 +1,31 @@
-import { useState } from 'react'
+//Import State Hooks & Effect Hooks from React:
+import { useState, useEffect } from 'react'
+
+//Import PCs:
+import CheckboxFilter from './presentationalComponents/checkboxFilter.jsx';
+
+//Import Mock Data:
+import searchMockData from './mockUpData/mockSearchData.jsx';
+import multSongMockData from './mockUpData/mockReturnData.jsx';
+
+//Import the CSS modules used for styling. Store the modules in (style) objects:
 import './App.css'
 //Step 12: Import Search Results & Mock Data from data(folder):
 //import searchResults from './data/searchResults.js';
 import {mockData, keyPropertyNames} from './data/mockData.js';
 import songResults from './data/searchResults.js';
 
-//Step 21: Import Presentational Components (PC):
-import Checkboxes from './data/checkboxes.jsx';
-
-//Step 1: Main Container Component (CC) for application:
+//Container Component:
 function App() {
+  //State Hook for Presentational Component (PC) checkboxFilter:
+  //checkBox will set the search filters that will be used for SearchBar:
+  const [filterCheckbox, setFilterCheckbox] = useState([]);
 
-  //Step 2: State Hook for Checkboxes (the checkboxes will be used as search filters):
-  const [filters, setFilters] = useState([]);
-
-  //Step 14: Event Handler Function (EHF) for checkbox filters:
-  //Calls the State Setter Function returned by useState():
-  /*When updating the state with the State Setter Function inside a Function Component, the same Object is not modified;
-  therefore, the values from the previous Object need to be copied over when setting the next value of a state.
-  This is done with Spread Syntax (...), & in this case, prev (Parameter): */
-  const handleFilters = (filter) => {
-    setFilters((prev) => [...prev, mockData[filter]]);
-    //setFilters(mockData[filter]);
-  };
+  //Event Handler (EH) (or Event Handler Function (EHF)) for PC checkboxFilter:
+  //handleCheckbox will be called in an EH Wrapper Function (handleSelect) in file: checkboxFilter.jsx to select the name[value](string) of the filter(s) selected:
+  function handleCheckbox(filter) {
+    setFilterCheckbox(searchMockData[filter]);
+  }
 
   /*
   //Attempt 2: Trying to display selected filters:
@@ -54,10 +57,7 @@ function App() {
   return (
     <>
       <h1>Jammming</h1>
-      {/*Step 13 */}
-      <Checkboxes handleFilters={handleFilters} handleDisplay={handleDisplay} display={disFilts} /> 
-      {/*Attempt 1: Trying to display selected filters: filterBy={Object.keys(filters)} */}
-      {/*Attempt 2 & 3: Trying to display selected filters: handleDisplay={handleDisplay} display={disFilts}*/}
+      <CheckboxFilter handleCheckbox={handleCheckbox} />
     </>
   );
 }
