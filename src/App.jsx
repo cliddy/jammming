@@ -13,16 +13,44 @@ function App() {
 
   //Step 2: State Hook for Checkboxes (the checkboxes will be used as search filters):
   const [filters, setFilters] = useState([]);
+  //For testing in the browser:
+  //console.log(filters);
+  //console.log(setFilters);
 
-  //Step 14: Event Handler Function (EHF) for checkbox filters:
+  //Step 14: Event Handler Function (EHF) for adding checkbox filters:
   //Calls the State Setter Function returned by useState():
   /*When updating the state with the State Setter Function inside a Function Component, the same Object is not modified;
   therefore, the values from the previous Object need to be copied over when setting the next value of a state.
   This is done with Spread Syntax (...), & in this case, prev (Parameter): */
-  const handleFilters = (filter) => {
+  const handleAddFilters = (filter) => {
     setFilters((prev) => [...prev, mockData[filter]]);
-    //setFilters(mockData[filter]);
   };
+  /*
+  const handleAddFilters = (filter) => {
+    setFilters((prev) => {
+      if (prev !== mockData[filter]) {
+        [...prev, mockData[filter]]
+      }
+    });
+  };
+  */
+    
+      //[...prev, mockData[filter]]);
+    //setFilters(mockData[filter]);
+
+  
+
+  //Step 35: Event Handler Function (EHF) for removing checkbox filters:
+  //Similar to Step 14:
+  /*Uses .filter (Iterator) to create a new array containing elements from
+  filters (Current State Array) that do not equal what the user clicked on (which will be the element to remove):
+  The new array will contain the element(s) from filters (Current State Array (the original array in this case (using .filter() (Method))))
+  that pass the following test: nameOfFilter !== filter: */
+  const handleRemoveFilters = (filter) => {
+    //setFilters.filter((nameOfFilter) => nameOfFilter !== filter);
+    setFilters(filters.filter((selectFilter) => selectFilter !== filter)); //bc filters is an Array, not an Object, after .filter((nameOfFilter) => there is no need for curly braces {}.
+  };
+  
 
   /*
   //Attempt 2: Trying to display selected filters:
@@ -31,7 +59,7 @@ function App() {
 
   //Attempt 2: Trying to display selected filters:
   //Step 26: Event Handler Function for displaying checkbox filters:
-  const handleDisplay = (filter) => {
+  const handleAddDisplay = (filter) => {
     setDisFilts((prev) => [Object.keys(mockData[filter]), ...prev]);
   };
   */
@@ -39,15 +67,31 @@ function App() {
   //Attempt 3: Trying to display selected filters:
   //State Hook for displaying selected checkboxes:
   const [disFilts, setDisFilts] = useState([]);
+  //For testing in the browser:
+  //console.log(disFilts);
+  //console.log(setDisFilts);
 
   //Attempt 3: Trying to display selected filters:
-  //Event Handler Function for displaying checkbox filters:
-  const handleDisplay = (key) => {
-    /*.filter (Iterator) creates a new array containing the elements from keyPropertyNames (Array) (the original array) that 
+  //Event Handler Function for displaying checked checkbox filters:
+  const handleAddDisplay = (key) => {
+    /*.filter() (Iterator) creates a new array containing the elements from keyPropertyNames (Array) (the original array) that 
     pass the test: keyName === key:
-    This new Array is assigned as the value of selectKeyNames (Constant): */
-    const selectKeyNames = keyPropertyNames.filter((keyName) => keyName === key);
-    setDisFilts((prev) => [...prev, selectKeyNames]);
+    This new Array is assigned as the value of checkedKeyNames (Constant): */
+    const checkedKeyNames = keyPropertyNames.filter((keyName) => keyName === key); //bc keyPropertyNames is an Array, not an Object, after .filter((keyName) => there is no need for curly braces {}.
+    setDisFilts((prev) => [...prev, checkedKeyNames]);
+  };
+  //Step 37: Effect Hook & Event Handler Function for removing displayed checkbox filters:
+  //useEffect(())
+  const handleRemoveDisplay = (key) => {
+    /*.filter() (Iterator) creates a new array containing the elements from keyPropertyNames (Array) (the original array) that 
+    pass the test: keyName !== key:
+    This new Array is assigned as the value of uncheckedKeyNames (Constant): */
+    const isIncluded = disFilts.includes(key);
+    if (isIncluded === true) {
+      const uncheckedKeyNames = keyPropertyNames.filter((keyName) => keyName !== key);
+      setDisFilts((prev) => [...prev, uncheckedKeyNames]);
+      //setDisFilts(keyPropertyNames.filter((keyName) => keyName !== key)); //bc keyPropertyNames is an Array, not an Object, after .filter((keyName) => there is no need for curly braces {}.
+    }
   };
   
 
@@ -55,9 +99,9 @@ function App() {
     <>
       <h1>Jammming</h1>
       {/*Step 13 */}
-      <Checkboxes handleFilters={handleFilters} handleDisplay={handleDisplay} display={disFilts} /> 
+      <Checkboxes addFilters={handleAddFilters} removeFilters={handleRemoveFilters} addDisplay={handleAddDisplay} removeDisplay={handleRemoveDisplay} display={disFilts} /> 
       {/*Attempt 1: Trying to display selected filters: filterBy={Object.keys(filters)} */}
-      {/*Attempt 2 & 3: Trying to display selected filters: handleDisplay={handleDisplay} display={disFilts}*/}
+      {/*Attempt 2 & 3: Trying to display selected filters: addDisplay={handleAddDisplay} display={disFilts}*/}
     </>
   );
 }

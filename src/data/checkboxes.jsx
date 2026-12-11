@@ -7,22 +7,22 @@ import styles from '../styles/checkboxes.module.css';
 //Step 16:
 //Presentational Component (PC) for checkboxes:
 //Uses object destructuring (OD):
-function Checkboxes({ handleFilters, handleDisplay, display }) { //Attempt 2: Trying to display selected filters:{ handleDisplay, display }
+function Checkboxes({ addFilters, removeFilters, addDisplay, removeDisplay, display }) { //Attempt 2: Trying to display selected filters:{ addDisplay, display }
     //Step 17:
-    //handleFilters expects a string as an argumnet; however, Event Handlers are automatically passed Event Objects (event).
-    //Before using handleFilters, it needs to be wrapped in a new function (clickHandler) that takes an Event Object (event) as an argument.
+    //addFilters expects a string as an argumnet; however, Event Handlers are automatically passed Event Objects (event).
+    //Before using addFilters, it needs to be wrapped in a new function (clickHandler) that takes an Event Object (event) as an argument.
     //Object Destructuring (OD) will be used to extract target from the Event Object (event).
     //Inside clickHandler (Function), nameOfCheckboxes (Constant) will be set equal to target.value, making this const have a data type of string:
-    //handleFilters (Prop) will be called inside clickHandler (Function) with nameOfCheckboxes (Constant) as its argument: 
-    
-    
+    //addFilters (Prop) will be called inside clickHandler (Function) with nameOfCheckboxes (Constant) as its argument: 
     function clickHandler({ target }) {
         const nameOfCheckboxes = target.value;
-        handleFilters(nameOfCheckboxes);
-        //const filterNames = handleFilters(nameOfCheckboxes);
+        addFilters(nameOfCheckboxes); //Adds filters to the data being searched.
+        addDisplay(nameOfCheckboxes); //Displays the checked filters that are used to search data. <--Attempt 2 & 3: Trying to display selected filters: Step 27, basically the same as Step 17.
+        removeFilters(nameOfCheckboxes); //Step 36: Removes filters from the data being searched.
+        removeDisplay(nameOfCheckboxes); //Step 38: Removes unchecked filters (filters that are no longer being used to search data) from the display.
+        //const filterNames = addFilters(nameOfCheckboxes);
         //filterNames;
         //arrFiltNames.push(filterNames);
-        handleDisplay(nameOfCheckboxes); //<--Attempt 2 & 3: Trying to display selected filters: Step 27, basically the same as Step 17.
         //console.log(nameOfCheckboxes);
         //filterBy;
         //filterBy(nameOfCheckboxes);
@@ -96,10 +96,10 @@ function Checkboxes({ handleFilters, handleDisplay, display }) { //Attempt 2: Tr
                 {/*Step 24: Display Search Filters: */}
                 <p>Using Filters:</p> {/*{idNameArr}{filterBy}{display}{arrFiltNames}*/}
                 {/*Step 34: styles (Object) is applied with the className Attribute; to access selectors (in this case <ul>), use dot notation: */}
-                <ul className={styles.ul}>
+                <ul className={styles.ul}> {/*onChange={clickHandler} */}
                     {/*Step 32: .map() (Method) is used to render a list item for each selectedFilt (selected filter) from the Current State Array: */}
                     {display.map(selectedFilt => (
-                        <li>{selectedFilt}</li>
+                        <li key={selectedFilt}>{selectedFilt}</li>
                     ))}
                 </ul>
                 {/*Attempt 2 & 3: Trying to display selected filters: {display} */}
