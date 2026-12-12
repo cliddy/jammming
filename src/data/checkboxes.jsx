@@ -116,7 +116,6 @@ function Checkboxes({ addFilters, removeFilters, addDisplay, removeDisplay, disp
                         <li key={selectedFilt}>{selectedFilt}</li>
                     ))}
                 </ul>
-                {/*Attempt 2 & 3: Trying to display selected filters: {display} */}
             </form>
         </>
     );

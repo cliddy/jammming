@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react'
 import './App.css'
 //Step 12: Import Search Results & Mock Data from data(folder):
-//import searchResults from './data/searchResults.js';
+//Import searchResults from './data/searchResults.js';
 //Imports from file: mockData.js: 1.) mockData (Object), 2.) keyPropertyNames (Array of mockData's String-Keyed Property Names):
 import {mockData, keyPropertyNames} from './data/mockData.js';
 import songResults from './data/searchResults.js';
@@ -36,35 +36,6 @@ function App() {
   });
   */
 
-  /*
-  const handelRemoveFilters = (filter) => {
-
-  };
-  */
-
-  /*
-  // EHF 
-  function checkedBox({ target }) {
-    target.
-  }
-  */
-
-  /*
-  const handleAddFilters = (filter) => {
-    setFilters((prev) => {
-      if (prev !== mockData[filter]) {
-        [...prev, mockData[filter]]
-      }
-    });
-  };
-  */
-    
-      //[...prev, mockData[filter]]);
-    //setFilters(mockData[filter]);
-
-  
-
-  
   //Step 35: Event Handler Function (EHF) for removing checkbox filters:
   //Similar to Step 14:
   /*Uses .filter (Iterator) to create a new array containing elements from
@@ -76,50 +47,24 @@ function App() {
     setFilters(filters.filter((selectFilter) => selectFilter !== filter)); //bc filters is an Array, not an Object, after .filter((nameOfFilter) => there is no need for curly braces {}.
   };
   
-  
-
-  /*
-  //Attempt 2: Trying to display selected filters:
-  //Step 25: State Hook for displaying selected checkboxes:
-  const [disFilts, setDisFilts] = useState([]);
-
-  //Attempt 2: Trying to display selected filters:
-  //Step 26: Event Handler Function for displaying checkbox filters:
-  const handleAddDisplay = (filter) => {
-    setDisFilts((prev) => [Object.keys(mockData[filter]), ...prev]);
-  };
-  */
-  
-  //Attempt 3: Trying to display selected filters:
   //State Hook for displaying selected checkboxes:
-  const [disFilts, setDisFilts] = useState([]);
+  const [disFilts, setDisFilts] = useState([]);  //<--Attempt 3: Trying to display selected filters.
   //For testing in the browser:
   //console.log(disFilts);
   //console.log(setDisFilts);
 
-  //Attempt 3: Trying to display selected filters:
   //Event Handler Function for displaying checked checkbox filters:
-  const handleAddDisplay = (key) => {
+  const handleAddDisplay = (key) => {  //<--Attempt 3: Trying to display selected filters.
     /*.filter() (Iterator) creates a new array containing the elements from keyPropertyNames (Array) (the original array) that 
     pass the test: keyName === key:
     This new Array is assigned as the value of checkedKeyNames (Constant): */
     const checkedKeyNames = keyPropertyNames.filter((keyName) => keyName === key); //bc keyPropertyNames is an Array, not an Object, after .filter((keyName) => there is no need for curly braces {}.
     setDisFilts((prev) => [...prev, checkedKeyNames]);
-    /*
-     setDisFilts((prev) => {
-      if (prev.includes(checkedKeyNames[key])) {
-        return [...prev];
-      } else {
-        return [...prev, checkedKeyNames];
-      }
-    });
-    */
   };
 
 
   //Step 37: Effect Hook & Event Handler Function for removing displayed checkbox filters:
   //useEffect(())
-  
   const handleRemoveDisplay = (key) => {
     /*.filter() (Iterator) creates a new array containing the elements from keyPropertyNames (Array) (the original array) that 
     pass the test: keyName !== key:
@@ -132,24 +77,13 @@ function App() {
     }
   };
   
-  
-
   return (
     <>
       <h1>Jammming</h1>
       {/*Step 13 */}
       <Checkboxes addFilters={handleAddFilters} removeFilters={handleRemoveFilters} addDisplay={handleAddDisplay} removeDisplay={handleRemoveDisplay} display={disFilts} /> {/* removeFilters={handleRemoveFilters}, removeDisplay={handleRemoveDisplay} */}
-      {/*Attempt 1: Trying to display selected filters: filterBy={Object.keys(filters)} */}
-      {/*Attempt 2 & 3: Trying to display selected filters: addDisplay={handleAddDisplay} display={disFilts}*/}
     </>
   );
 }
-
-/*
-//Attempt 2: Trying to display selected filters:
-Displays the Index Number of the Index as the Object's Key for mockData's (Object) Properties in disFilts (Current State (Array)): 
-Ex: 01234567
-*length of mockData's Properties (Arrays) is 8.
-*/
 
 export default App;
