@@ -24,6 +24,7 @@ function App() {
   /*When updating the state with the State Setter Function inside a Function Component, the same Object is not modified;
   therefore, the values from the previous Object need to be copied over when setting the next value of a state.
   This is done with Spread Syntax (...), & in this case, prev (Parameter): */
+  //Uses: mockData (Object):
   const handleAddFilters = (filter) => {
     //const filtToSet = document.getElementsById(filter);
     //setFilters((prev) => [...prev, filtToSet]);
@@ -36,6 +37,7 @@ function App() {
   });
   */
 
+  //Is not working as hoped:
   //Step 35: Event Handler Function (EHF) for removing checkbox filters:
   //Similar to Step 14:
   /*Uses .filter (Iterator) to create a new array containing elements from
@@ -46,6 +48,14 @@ function App() {
     //setFilters.filter((nameOfFilter) => nameOfFilter !== filter);
     setFilters(filters.filter((selectFilter) => selectFilter !== filter)); //bc filters is an Array, not an Object, after .filter((nameOfFilter) => there is no need for curly braces {}.
   };
+    
+
+  /*
+  //Step 35 Attempt 2:
+  const handleRemoveFilters =() => {
+
+  };
+  */
   
   //State Hook for displaying selected checkboxes:
   const [disFilts, setDisFilts] = useState([]);  //<--Attempt 3: Trying to display selected filters.
@@ -59,12 +69,15 @@ function App() {
     pass the test: keyName === key:
     This new Array is assigned as the value of checkedKeyNames (Constant): */
     const checkedKeyNames = keyPropertyNames.filter((keyName) => keyName === key); //bc keyPropertyNames is an Array, not an Object, after .filter((keyName) => there is no need for curly braces {}.
+    //const isIncluded = disFilts.includes(key);
+    //isIncluded ? setDisFilts(disFilts.filter((keyName) => keyName !== key)) : setDisFilts((prev) => [...prev, checkedKeyNames]);
     setDisFilts((prev) => [...prev, checkedKeyNames]);
   };
-
-
+  
+  
   //Step 37: Effect Hook & Event Handler Function for removing displayed checkbox filters:
   //useEffect(())
+  
   const handleRemoveDisplay = (key) => {
     /*.filter() (Iterator) creates a new array containing the elements from keyPropertyNames (Array) (the original array) that 
     pass the test: keyName !== key:
@@ -73,15 +86,38 @@ function App() {
     if (isIncluded === true) {
       const uncheckedKeyNames = keyPropertyNames.filter((keyName) => keyName !== key);
       setDisFilts((prev) => [...prev, uncheckedKeyNames]);
-      //setDisFilts(keyPropertyNames.filter((keyName) => keyName !== key)); //bc keyPropertyNames is an Array, not an Object, after .filter((keyName) => there is no need for curly braces {}.
-    }
-  };
-  
+      setDisFilts(uncheckedKeyNames);
+      setDisFilts(keyPropertyNames.filter((keyName) => keyName !== key)); //bc keyPropertyNames is an Array, not an Object, after .filter((keyName) => there is no need for curly braces {}.
+      }
+
+
+      //setDisFilts(disFilts.filter((keyName) => keyName !== key));
+    };
+    
+    //Combining both handleAddDisplay & handleRemoveDisplay:
+    /*
+    const handleDisplay = (key) => {
+      const checkedKeyNames = keyPropertyNames.filter((keyName) => keyName === key); //bc keyPropertyNames is an Array, not an Object, after .filter((keyName) => there is no need for curly braces {}.
+      disFilts.filter((keyName) => keyName !== key)
+      if (disFilts.filter((keyName) => keyName !== key)) {
+
+      }
+      setDisFilts((prev) => [...prev, checkedKeyNames]);
+      
+    /*
+    setDisFilts(keyPropertyNames.filter((keyName) => {
+      keyName === key
+    })); //bc keyPropertyNames is an Array, not an Object, after .filter((keyName) => there is no need for curly braces {}.
+    
+    setDisFilts((prev) => [...prev, checkedKeyNames]);
+    };
+    */
+
   return (
     <>
       <h1>Jammming</h1>
       {/*Step 13 */}
-      <Checkboxes addFilters={handleAddFilters} removeFilters={handleRemoveFilters} addDisplay={handleAddDisplay} removeDisplay={handleRemoveDisplay} display={disFilts} /> {/* removeFilters={handleRemoveFilters}, removeDisplay={handleRemoveDisplay} */}
+      <Checkboxes addFilters={handleAddFilters} removeFilters={handleRemoveFilters} addDisplay={handleAddDisplay} removeDisplay={handleRemoveDisplay} display={disFilts} displayCurrStateFilters={filters} /> {/* removeFilters={handleRemoveFilters}, removeDisplay={handleRemoveDisplay} */}
     </>
   );
 }

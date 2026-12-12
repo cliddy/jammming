@@ -7,7 +7,7 @@ import styles from '../styles/checkboxes.module.css';
 //Step 16:
 //Presentational Component (PC) for checkboxes:
 //Uses object destructuring (OD): // removeFilters, removeDisplay 
-function Checkboxes({ addFilters, removeFilters, addDisplay, removeDisplay, display }) { //Attempt 2: Trying to display selected filters:{ addDisplay, display }
+function Checkboxes({ addFilters, removeFilters, addDisplay, removeDisplay, display, displayCurrStateFilters }) { //Attempt 2: Trying to display selected filters:{ addDisplay, display }
     //Step 17: 
     //addFilters expects a string as an argumnet; however, Event Handlers are automatically passed Event Objects (event).
     //Before using addFilters, it needs to be wrapped in a new function (clickHandler) that takes an Event Object (event) as an argument.
@@ -34,6 +34,12 @@ function Checkboxes({ addFilters, removeFilters, addDisplay, removeDisplay, disp
         //filterBy;
         //filterBy(checkboxVal);
     }
+
+    useEffect(() => {
+        const checkedbox = (filt) => {
+            
+        }
+    });
 
     /*
     function handleUnchecked({ target }) {
@@ -111,9 +117,18 @@ function Checkboxes({ addFilters, removeFilters, addDisplay, removeDisplay, disp
                 <p>Using Filters:</p> {/*{idNameArr}{filterBy}{display}{arrFiltNames}*/}
                 {/*Step 34: styles (Object) is applied with the className Attribute; to access selectors (in this case <ul>), use dot notation: */}
                 <ul className={styles.ul}> {/*onChange={clickHandler} */}
-                    {/*Step 32: .map() (Method) is used to render a list item for each selectedFilt (selected filter) from the Current State Array: */}
+                    {/*Step 32: .map() (Method) is used to render a list item for each selectedFilt (selected filter) from disFilts (Current State Array): */}
                     {display.map(selectedFilt => (
                         <li key={selectedFilt}>{selectedFilt}</li>
+                    ))}
+                </ul>
+                {/*Step 38: Display filters (Current State): */}
+                <p>filters (Current State):</p> {/*{idNameArr}{filterBy}{display}{arrFiltNames}*/}
+                {/*Step 39: styles (Object) is applied with the className Attribute; to access selectors (in this case <ul>), use dot notation: */}
+                <ul className={styles.ul}> {/*onChange={clickHandler} */}
+                    {/*Step 40: .map() (Method) is used to render a list item for each element from filters (Current State Array): */}
+                    {displayCurrStateFilters.map(index => (
+                        <li key={index}>{index}</li>
                     ))}
                 </ul>
             </form>
