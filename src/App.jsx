@@ -1,7 +1,9 @@
-import { useState } from 'react'
+//Import State Hooks & Effect Hooks from React:
+import { useState, useEffect } from 'react'
 import './App.css'
 //Step 12: Import Search Results & Mock Data from data(folder):
 //import searchResults from './data/searchResults.js';
+//Imports from file: mockData.js: 1.) mockData (Object), 2.) keyPropertyNames (Array of mockData's String-Keyed Property Names):
 import {mockData, keyPropertyNames} from './data/mockData.js';
 import songResults from './data/searchResults.js';
 
@@ -23,8 +25,30 @@ function App() {
   therefore, the values from the previous Object need to be copied over when setting the next value of a state.
   This is done with Spread Syntax (...), & in this case, prev (Parameter): */
   const handleAddFilters = (filter) => {
+    //const filtToSet = document.getElementsById(filter);
+    //setFilters((prev) => [...prev, filtToSet]);
     setFilters((prev) => [...prev, mockData[filter]]);
   };
+
+  /*
+  useEffect(() => {
+    const selectFilt = document.getElementById('')
+  });
+  */
+
+  /*
+  const handelRemoveFilters = (filter) => {
+
+  };
+  */
+
+  /*
+  // EHF 
+  function checkedBox({ target }) {
+    target.
+  }
+  */
+
   /*
   const handleAddFilters = (filter) => {
     setFilters((prev) => {
@@ -40,6 +64,7 @@ function App() {
 
   
 
+  
   //Step 35: Event Handler Function (EHF) for removing checkbox filters:
   //Similar to Step 14:
   /*Uses .filter (Iterator) to create a new array containing elements from
@@ -50,6 +75,7 @@ function App() {
     //setFilters.filter((nameOfFilter) => nameOfFilter !== filter);
     setFilters(filters.filter((selectFilter) => selectFilter !== filter)); //bc filters is an Array, not an Object, after .filter((nameOfFilter) => there is no need for curly braces {}.
   };
+  
   
 
   /*
@@ -79,9 +105,21 @@ function App() {
     This new Array is assigned as the value of checkedKeyNames (Constant): */
     const checkedKeyNames = keyPropertyNames.filter((keyName) => keyName === key); //bc keyPropertyNames is an Array, not an Object, after .filter((keyName) => there is no need for curly braces {}.
     setDisFilts((prev) => [...prev, checkedKeyNames]);
+    /*
+     setDisFilts((prev) => {
+      if (prev.includes(checkedKeyNames[key])) {
+        return [...prev];
+      } else {
+        return [...prev, checkedKeyNames];
+      }
+    });
+    */
   };
+
+
   //Step 37: Effect Hook & Event Handler Function for removing displayed checkbox filters:
   //useEffect(())
+  
   const handleRemoveDisplay = (key) => {
     /*.filter() (Iterator) creates a new array containing the elements from keyPropertyNames (Array) (the original array) that 
     pass the test: keyName !== key:
@@ -94,12 +132,13 @@ function App() {
     }
   };
   
+  
 
   return (
     <>
       <h1>Jammming</h1>
       {/*Step 13 */}
-      <Checkboxes addFilters={handleAddFilters} removeFilters={handleRemoveFilters} addDisplay={handleAddDisplay} removeDisplay={handleRemoveDisplay} display={disFilts} /> 
+      <Checkboxes addFilters={handleAddFilters} removeFilters={handleRemoveFilters} addDisplay={handleAddDisplay} removeDisplay={handleRemoveDisplay} display={disFilts} /> {/* removeFilters={handleRemoveFilters}, removeDisplay={handleRemoveDisplay} */}
       {/*Attempt 1: Trying to display selected filters: filterBy={Object.keys(filters)} */}
       {/*Attempt 2 & 3: Trying to display selected filters: addDisplay={handleAddDisplay} display={disFilts}*/}
     </>
