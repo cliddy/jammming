@@ -1,5 +1,14 @@
 //Import State Hooks & Effect Hooks from React:
 import { useState, useEffect } from 'react'
+
+//Import PCs:
+import CheckboxFilter from './presentationalComponents/checkboxFilter.jsx';
+
+//Import Mock Data:
+import searchMockData from './mockUpData/mockSearchData.jsx';
+import multSongMockData from './mockUpData/mockReturnData.jsx';
+
+//Import the CSS modules used for styling. Store the modules in (style) objects:
 import './App.css'
 //Step 12: Import Search Results & Mock Data from data(folder):
 //import searchResults from './data/searchResults.js';
@@ -7,11 +16,11 @@ import './App.css'
 import {mockData, keyPropertyNames} from './data/mockData.js';
 import songResults from './data/searchResults.js';
 
-//Step 21: Import Presentational Components (PC):
-import Checkboxes from './data/checkboxes.jsx';
-
-//Step 1: Main Container Component (CC) for application:
+//Container Component:
 function App() {
+  //State Hook for Presentational Component (PC) checkboxFilter:
+  //checkBox will set the search filters that will be used for SearchBar:
+  const [filterCheckbox, setFilterCheckbox] = useState([]);
 
   //Step 2: State Hook for Checkboxes (the checkboxes will be used as search filters):
   const [filters, setFilters] = useState([]);
