@@ -6,27 +6,41 @@ import styles from '../styles/checkboxes.module.css';
 
 //Step 16:
 //Presentational Component (PC) for checkboxes:
-//Uses object destructuring (OD):
-function Checkboxes({ handleFilters, handleDisplay, display }) { //Attempt 2: Trying to display selected filters:{ handleDisplay, display }
-    //Step 17:
-    //handleFilters expects a string as an argumnet; however, Event Handlers are automatically passed Event Objects (event).
-    //Before using handleFilters, it needs to be wrapped in a new function (clickHandler) that takes an Event Object (event) as an argument.
+//Uses object destructuring (OD): // removeFilters, removeDisplay 
+function Checkboxes({ addFilters, removeFilters, addDisplay, removeDisplay, display }) { //Attempt 2: Trying to display selected filters:{ addDisplay, display }
+    //Step 17: 
+    //addFilters expects a string as an argumnet; however, Event Handlers are automatically passed Event Objects (event).
+    //Before using addFilters, it needs to be wrapped in a new function (clickHandler) that takes an Event Object (event) as an argument.
     //Object Destructuring (OD) will be used to extract target from the Event Object (event).
-    //Inside clickHandler (Function), nameOfCheckboxes (Constant) will be set equal to target.value, making this const have a data type of string:
-    //handleFilters (Prop) will be called inside clickHandler (Function) with nameOfCheckboxes (Constant) as its argument: 
-    
-    
+    //Inside clickHandler (Function), checkboxVal (Constant) will be set equal to target.value, making this Const have a data type of string:
+    //addFilters (Prop) will be called inside clickHandler (Function) with checkboxVal (Constant) as its argument: 
     function clickHandler({ target }) {
-        const nameOfCheckboxes = target.value;
-        handleFilters(nameOfCheckboxes);
-        //const filterNames = handleFilters(nameOfCheckboxes);
+        const checkboxVal = target.value;
+        //checkboxId (Constant) is set equal to target.id:
+        //const checkboxId = target.id;
+        addFilters(checkboxVal); //Adds filters to the data being searched.
+        addDisplay(checkboxVal); //Displays the checked filters that are used to search data. <--Attempt 2 & 3: Trying to display selected filters: Step 27, basically the same as Step 17.
+        //removeFilters(checkboxVal); //Step 36: Removes filters from the data being searched.
+            /*When the Prop above is used with addFilters(checkboxVal) (Prop calling a Constant as its argument), it appears that 
+                1.) addFilters(checkboxVal) adds an array of data from mockData (Object) to filters (Current State Array)
+                2.) removeFilters(checkboxVal) removes the just added array from filters (Current State Array)
+                This results in filters (Current State Array) being empty.
+            */ 
+        removeDisplay(checkboxVal); //Step 38: Removes unchecked filters (filters that are no longer being used to search data) from the display.
+        //const filterNames = addFilters(checkboxVal);
         //filterNames;
         //arrFiltNames.push(filterNames);
-        handleDisplay(nameOfCheckboxes); //<--Attempt 2 & 3: Trying to display selected filters: Step 27, basically the same as Step 17.
-        //console.log(nameOfCheckboxes);
+        //console.log(checkboxVal);
         //filterBy;
-        //filterBy(nameOfCheckboxes);
+        //filterBy(checkboxVal);
     }
+
+    /*
+    function handleUnchecked({ target }) {
+        const checkboxVal = target.value;
+        removeFilters(checkboxVal);
+    }
+    */    
     
     /*
     //Step 31:
@@ -38,8 +52,8 @@ function Checkboxes({ handleFilters, handleDisplay, display }) { //Attempt 2: Tr
     /*
     //Step 25: Same as function from Step 17, but for filterBy:
     function displayFilters() {
-        //const nameOfCheckboxes = target.value;
-        //handle(nameOfCheckboxes);
+        //const checkboxVal = target.value;
+        //handle(checkboxVal);
         console.log(filterBy);
     }
     */
@@ -76,7 +90,7 @@ function Checkboxes({ handleFilters, handleDisplay, display }) { //Attempt 2: Tr
     return (
         <>
             {/*Step 19: Form for checkboxes: */}
-            <form onClick={clickHandler}>
+            <form onClick={clickHandler}> {/*onChange={clickHandler} */}
                 {/*Step 22: checkboxes: */}
                 <input id="song" type="checkbox" name="cheBox" value="songName"></input>
                 <label htmlFor="song">Song Name</label>
@@ -96,10 +110,10 @@ function Checkboxes({ handleFilters, handleDisplay, display }) { //Attempt 2: Tr
                 {/*Step 24: Display Search Filters: */}
                 <p>Using Filters:</p> {/*{idNameArr}{filterBy}{display}{arrFiltNames}*/}
                 {/*Step 34: styles (Object) is applied with the className Attribute; to access selectors (in this case <ul>), use dot notation: */}
-                <ul className={styles.ul}>
+                <ul className={styles.ul}> {/*onChange={clickHandler} */}
                     {/*Step 32: .map() (Method) is used to render a list item for each selectedFilt (selected filter) from the Current State Array: */}
                     {display.map(selectedFilt => (
-                        <li>{selectedFilt}</li>
+                        <li key={selectedFilt}>{selectedFilt}</li>
                     ))}
                 </ul>
                 {/*Attempt 2 & 3: Trying to display selected filters: {display} */}
