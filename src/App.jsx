@@ -7,11 +7,11 @@ import mockData from './data/mockData.js';
 //Import searchResults from './data/searchResults.js';
 //import songResults from './data/searchResults.js';
 
-//Step 21: Import Presentational Components (PC):
-import Checkboxes from './data/checkboxes.jsx';
-
-//Step 1: Main Container Component (CC) for application:
+//Container Component:
 function App() {
+  //State Hook for Presentational Component (PC) checkboxFilter:
+  //checkBox will set the search filters that will be used for SearchBar:
+  const [filterCheckbox, setFilterCheckbox] = useState([]);
 
   //Step 2: State Hook for search filters (Checkboxes = search filters) (the checkboxes will be used as search filters):
   const [filters, setFilters] = useState([]);
