@@ -4,6 +4,9 @@ import { useState, useEffect, useEffectEvent } from 'react';
 //Step 33: Import this file's styles from the appropriate CSS Module & store them in styles (Object):
 import styles from '../styles/checkboxes.module.css';
 
+//Import keyGenerator:
+import keyGenerator from './keyGenerator';
+
 //Checkboxes Presentational Componet (PC):
 //Checkboxes (Presentational Component Function):
 //Object Destructuring (OD) is used to extract Checkboxes' Props:
@@ -18,9 +21,9 @@ function Checkboxes({ handleFilters, displayFilters }) {
     //Object Destructuring (OD) will be used to extract target (Property) from event (Event Object).
     //Inside clickHandlerWrap (EHF), filterId (Constant) will be set equal to target.id, making this Constant have a Data Type of string:
     //handleFilters (Prop) will be called inside clickHandlerWrap (EHF) with filterId (Constant) as its argument: 
-
     function clickHandlerWrap({ target }) { //({ target })
         const filterId = target.id;
+        const filterName = target.value;
 
         //For testing live:
         console.log(filterId);
@@ -30,17 +33,14 @@ function Checkboxes({ handleFilters, displayFilters }) {
         handleFilters(filterId);
     }
     
-   
-   
-   
-   //Effect Hook:
-   useEffect(() => {
-       window.addEventListener('click', clickHandlerWrap);
-       return () => window.removeEventListener('click', clickHandlerWrap);
+    
+    //Effect Hook: 
+    useEffect(() => {
+        document.addEventListener('click', clickHandlerWrap);
+        return () => document.removeEventListener('click', clickHandlerWrap);
     }, []); //[filters]
     
-    
-    
+    document.get
     //EHF:
     const handleSubmit = (event) => {
         event.preventDefault();
@@ -54,19 +54,19 @@ function Checkboxes({ handleFilters, displayFilters }) {
         <>
             <div>
                 {/*Step 19: Form for checkboxes: */} {/* onClick={clickHandlerWrap} */}
-                <form onSubmit={handleSubmit} onClick={clickHandlerWrap}> {/*onChange={clickHandler} onChange Attribute applies whenever there is a change to the Element it is an Attribute to */}
+                <form className='inputs' onSubmit={handleSubmit} onClick={clickHandlerWrap}> {/*onChange={clickHandler} onChange Attribute applies whenever there is a change to the Element it is an Attribute to */}
                     {/*Step 22: checkboxes: */}
-                    <input id="song" type="checkbox" name="cheBox" value="songName" ></input>
-                    <label htmlFor="song">Song Name</label>
+                    <input id="songs" type="checkbox" name="cheBox" value="songNameData" ></input>
+                    <label htmlFor="songs">Song Name</label>
                     <br></br>
-                    <input id="artist" type="checkbox" name="cheBox" value="artistName" ></input>
-                    <label htmlFor="artist">Artist's Name</label>
+                    <input id="artists" type="checkbox" name="cheBox" value="artistNameData" ></input>
+                    <label htmlFor="artists">Artist's Name</label>
                     <br></br>
-                    <input id="album" type="checkbox" name="cheBox" value="albumName" ></input>
-                    <label htmlFor="album">Album Name</label>
+                    <input id="albums" type="checkbox" name="cheBox" value="albumNameData" ></input>
+                    <label htmlFor="albums">Album Name</label>
                     <br></br>
-                    <input id="genre" type="checkbox" name="cheBox" value="genreName"></input>
-                    <label htmlFor="genre">Genre Name</label>
+                    <input id="genres" type="checkbox" name="cheBox" value="genreNameData"></input>
+                    <label htmlFor="genres">Genre Name</label>
                     <br></br>
                     {/*Step 23: submit: */}
                     <input type="submit" value="Search"></input>
@@ -76,7 +76,7 @@ function Checkboxes({ handleFilters, displayFilters }) {
                     <ul className={styles.ul}> {/*onChange={clickHandler} */}
                         {/*Step 32: .map() (Method) is used to render a list item for each selectedFilt (selected filter) from disFilts (Current State Array): */}
                         {displayFilters.map(selectedFilt => (
-                            <li key={selectedFilt}>{selectedFilt}</li> 
+                            <li key={keyGenerator()}>{selectedFilt}</li> 
                         ))}
                     </ul>
                 </form>

@@ -12,9 +12,41 @@ import Checkboxes from './data/checkboxes.jsx';
 
 //Step 1: Main Container Component (CC) for application:
 function App() {
+  
+  const entriesMockD = Object.entries(mockData);
+  console.log(entriesMockD);
 
-  //Step 2: State Hook for search filters (Checkboxes = search filters) (the checkboxes will be used as search filters):
-  const [filters, setFilters] = useState([]);
+  const idProperties = [];
+  Object.groupBy(mockData, ({ id }) => idProperties.push(id));
+  console.log(idProperties);
+
+  /*
+  Object.entries(mockData).forEach(([key, value]) => {
+    propertiesArr.push(([key, value]));
+  });
+
+  console.log(propertiesArr);
+  */
+
+ 
+ //State Hook for data to search:
+ const [data, setData] = useState([]);
+ 
+ const handleData = (arrName) => {
+   
+};
+
+
+
+//Step 2: State Hook for search filters (Checkboxes = search filters) (the checkboxes will be used as search filters):
+const [filters, setFilters] = useState([]);
+
+  /*
+  const mockD_Properties = Object.entries(mockData);
+  console.log(mockD_Properties);
+  console.log(typeof(mockD_Properties));
+  */
+  
 
   //Redoing Event Handler Functions (EHFs) for State Hooks (12/12/26): [START] //    //    //    //    //    //    //    //    //    //    //    //
   // Event Handler Function (EHF) for EHFs that add/remove Search Filters:
@@ -25,12 +57,14 @@ function App() {
   // Uses: mockData (Object):
   //
   const handleFilters = (filter) => {
+    
     const isAlreadyIncluded = filters.includes(filter); //Checks to see if filter (Parameter) is already in filters (Current State Array). isAlreadyIncluded (Constant) returns a Boolean.
     //const targFilt = document.getElementById(filter); //Retreives filter ((the element selected) (Parameter)) by its Id.
     //For testing live:
     console.log(isAlreadyIncluded);
     console.log(filter);
     console.log(typeof(filter));
+    
     
     //EHF for adding Search Filters to State:
     function addFilt() {
@@ -48,11 +82,10 @@ function App() {
       */
 
       //For testing live:
-      console.log(isAlreadyIncluded);
+      //console.log(isAlreadyIncluded);
     }
     
     //EHF for removing Search Filters from State:
-    
     function removeFilt() {
       //if isAlreadyIncluded is True (therefore; the filter is already included in the Current State Array):
       //truthiness:
@@ -61,6 +94,7 @@ function App() {
       //This will be used 
       const removedFrom = filters.filter((filt) => filt !== filter);
       //setFilters((prev) => [...prev, removedFrom]);
+      console.log(removedFrom);
       setFilters(removedFrom);
       
       /*
@@ -79,7 +113,7 @@ function App() {
       */
 
       //For testing live:
-      console.log(isAlreadyIncluded);
+      //console.log(isAlreadyIncluded);
     }
 
     //For testing live:
@@ -95,9 +129,17 @@ function App() {
       removeFilt();
     }
     */
+
+    //const isAlreadyIncluded = filters.includes(filter); //Checks to see if filter (Parameter) is already in filters (Current State Array). isAlreadyIncluded (Constant) returns a Boolean.
+    //const targFilt = document.getElementById(filter); //Retreives filter ((the element selected) (Parameter)) by its Id.
+    //For testing live:
+    //console.log(isAlreadyIncluded);
+    //console.log(filter);
+    //console.log(typeof(filter));
+    
     
     //if/else statement: Determines whether addFilt() (EHF) or removeFilt() (EHF) is called:
-    if (isAlreadyIncluded) {
+    if (filters.includes(filter)) {
       //if isAlreadyIncluded is False, calls addFilt() (EHF):
       removeFilt();
     } else {

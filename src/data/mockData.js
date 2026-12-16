@@ -14,27 +14,27 @@ const mockData = {
 
 //Aternate Step 4: Mock Data (for testing before adding in the API): 
 //mockData (an Object of Objects that have their own Properties). Objects within mockData (Object) each have 2 sets of key/value pairs (Properties):
-const mockData = {
-    songData: { 
-        names: ['sN1', 'sN2', 'sN3', 'sN4', 'sN5', 'sN6', 'sN7', 'sN8'],
-        id: 'songs' //Array id
+const mockData = [ //typeof is saying mockData is an Object, not an Array of Objects.
+    {
+        id: 'songs', //Array id
+        songNameData: ['sN1', 'sN2', 'sN3', 'sN4', 'sN5', 'sN6', 'sN7', 'sN8']
     },
     
-    artistData: { 
-        names: ['artN1', 'artN2', 'artN3', 'artN4', 'artN5', 'artN6', 'artN7', 'artN8'],
-        id: 'artists' //Array id
+    { 
+        id: 'artists', //Array id
+        artistNameData: ['artN1', 'artN2', 'artN3', 'artN4', 'artN5', 'artN6', 'artN7', 'artN8']
     },
     
-    albumData: { 
-        names: ['albN1', 'albN2', 'albN3', 'albN4', 'albN5', 'albN6', 'albN7', 'albN8'],
-        id: 'albums' //Array id
+    { 
+        id: 'albums', //Array id
+        albumNameData: ['albN1', 'albN2', 'albN3', 'albN4', 'albN5', 'albN6', 'albN7', 'albN8']
     },
     
-    genreData: { 
-        names: ['Rock', 'Rap', 'Jazz', 'Pop', 'Blues', 'Classical', 'Alternative', 'Country'],
-        id: 'genres' //Array id
+    { 
+        id: 'genres', //Array id
+        genreNameData: ['Rock', 'Rap', 'Jazz', 'Pop', 'Blues', 'Classical', 'Alternative', 'Country']
     }
-};
+];
 
 //Array for mockData's (Obect) Properties' (songData, artistData, albumData, genreData) Properties (names, id):
 const mockDatasProperties = [];
@@ -44,9 +44,10 @@ const mockDatasPropertiesProperties = [];
 //mockDatasProperties.push(Object.entries(mockData));
 
 
-/*
+
 //.forEach() (Iteration Method (Iterator)) will push mockData's Properties Names with Object.keys (Object Class Method) to keyPropertyNames (Array):
 //[Interation Method (Iterator)]: A built-in JS Array Method.
+/*
 Object.entries(mockData).forEach(pair => {
     mockDatasProperties.push(pair);
 });
@@ -67,11 +68,17 @@ mockDatasProperties.forEach(property => {
    
 //For testing in the terminal:
 //console.log(mockData);
-console.log(mockData.songData);
-console.log(mockData.songData.id);
+console.log(mockData);
+
+// console.log(mockData.songData);
+// console.log(mockData.songData.id);
+
+
+//console.log(mockDatasProperties);
+
 //console.log(mockDatasProperties);
 //console.log(mockDatasPropertiesProperties);
-console.log(Object.entries((mockData.songData)));
+//console.log(Object.entries((mockData.songData)));
 
 //Export mockData as a Default:
 export default mockData;
