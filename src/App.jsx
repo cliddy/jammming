@@ -95,7 +95,7 @@ function App() {
       removeFilt();
     }
     */
-   
+    
     //if/else statement: Determines whether addFilt() (EHF) or removeFilt() (EHF) is called:
     if (isAlreadyIncluded) {
       //if isAlreadyIncluded is False, calls addFilt() (EHF):
@@ -104,6 +104,7 @@ function App() {
       //if isAlreadyIncluded is True, calls removeFilt() (EHF):
       addFilt();
     }
+    
   };
 
   //

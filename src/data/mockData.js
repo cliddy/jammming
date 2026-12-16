@@ -13,7 +13,7 @@ const mockData = {
 */
 
 //Aternate Step 4: Mock Data (for testing before adding in the API): 
-//mockData (an Array of Objects). Objects within mockData (Array) each have 2 sets of key/value pairs:
+//mockData (an Object of Objects that have their own Properties). Objects within mockData (Object) each have 2 sets of key/value pairs (Properties):
 const mockData = {
     songData: { 
         names: ['sN1', 'sN2', 'sN3', 'sN4', 'sN5', 'sN6', 'sN7', 'sN8'],
@@ -32,7 +32,7 @@ const mockData = {
     
     genreData: { 
         names: ['Rock', 'Rap', 'Jazz', 'Pop', 'Blues', 'Classical', 'Alternative', 'Country'],
-        id: 'albums' //Array id
+        id: 'genres' //Array id
     }
 };
 
@@ -73,10 +73,7 @@ console.log(mockData.songData.id);
 //console.log(mockDatasPropertiesProperties);
 console.log(Object.entries((mockData.songData)));
 
-//console.log(mockDatasPropertiesProperties);
-
-
-//Export mockData (Object) & keyPropertyNames (Array):
+//Export mockData as a Default:
 export default mockData;
 
 
