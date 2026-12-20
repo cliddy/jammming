@@ -11,13 +11,21 @@ const {genreName} = mockData;
 */
 //delete mockData.alias; <--Not Needed/Incorrect Usage.
 
+console.log(mockData);
+
+//On this part (12/29/26 9_28PM):
+  const nameDataProperties = [];
+  Object.groupBy(mockData, ({ id }) => idProperties.push(id));
+  console.log(idProperties);
+
 
 //New Step 6: Assigning mockData's (Object) properties to constants:
-const songs = mockData.songNames;
-const artists = mockData.artistNames;
-const albums = mockData.albumNames;
-const genres = mockData.genreNames;
+const songs = mockData[0].songNameData;
+// const artists = mockData.artistNames;
+// const albums = mockData.albumNames;
+// const genres = mockData.genreNames;
 
+console.log(songs);
 
 /*
 //Alternative New Step 6: Assigning mockData (Object) properties to constants:
@@ -31,13 +39,13 @@ const genres = keyPropertyNames[3];
 //Step 7: Array of Objects (Song Data):
 const songResults = [];
 
-
+/*
 //Step 9: Length of Arrays:
 const songArrLen = songs.length;
 const artistArrLen = artists.length;
 const albumArrLen = albums.length;
 const genreArrLen = genres.length;
-
+*/
 
 /*
 //Alternative Step 9: Length of Arrays:
