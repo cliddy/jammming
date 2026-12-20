@@ -82,87 +82,99 @@ function App() {
     //For testing live:
     //console.log(isAlreadyIncluded);
     
-    let isAlreadyIncluded = filters.includes(filter);
-    console.log(filter);
-    console.log(typeof(filter));
-    
-    
-    //EHF for adding Search Filters to State:
-    const addFilt = () => {
-      //if isAlreadyIncluded is False, the State is updated to include mockData(filter):
-      //mockData(targFilt)
-      //truthiness:
-      //setFilters([filter]);
-      /*
-      if (!isAlreadyIncluded) {
-        setFilters((prev) => [...prev, filter]);
-        //setFilters(filter);
-        }
-        */
-     setFilters((prev) => [...prev, filter]);
-    };
+    /*
+    idProperties.forEach((id) => {
+
+    });
+    //filter.find()
+    */
+
+    if (idProperties.includes(filter)) {   // (filter !== '' | filter !== 'root')
+      let isAlreadyIncluded = filters.includes(filter);
+      console.log(filter);
+      console.log(typeof(filter));
     
 
     
-    //EHF for removing Search Filters from State:
-    const removeFilt = () => {
-      /*
-      //if isAlreadyIncluded is True (therefore; the filter is already included in the Current State Array):
-      //truthiness:
-      //.filter() (Method) is used on filters (Current State Array) to go through its Elements
-      // and filter out the Element (filter (Parameter)) that has already been included:
-      //This will be used 
-      //setFilters((prev) => [...prev, removedFrom]);
-      /*
-      const removedFrom = filters.filter((filt) => filt !== filter);
-      console.log(removedFrom);
-      setFilters(removedFrom);
-      */
-      /*
-      setFilters(filters.filter((clickedFilter) => {
-        clickedFilter.id !== filter;
-        }));
-        */
-       
-       const remove = filters.filter((clickedFilt) => clickedFilt !== filter);
-       console.log(remove);
-       setFilters((prev) => [...prev, remove]);
-    };
-    
-    
-    /*
-    //For checking live:
-    console.log(isAlreadyIncluded);
-    
-    if (isAlreadyIncluded) {
+      
+      //EHF for adding Search Filters to State:
+      const addFilt = () => {
+        //if isAlreadyIncluded is False, the State is updated to include mockData(filter):
+        //mockData(targFilt)
+        //truthiness:
+        //setFilters([filter]);
+        /*
+        if (!isAlreadyIncluded) {
+          setFilters((prev) => [...prev, filter]);
+          //setFilters(filter);
+          }
+          */
+        setFilters((prev) => [...prev, filter]);
+      };
+      
+
+      
+      //EHF for removing Search Filters from State:
+      const removeFilt = () => {
+        /*
+        //if isAlreadyIncluded is True (therefore; the filter is already included in the Current State Array):
+        //truthiness:
         //.filter() (Method) is used on filters (Current State Array) to go through its Elements
         // and filter out the Element (filter (Parameter)) that has already been included:
         //This will be used 
-        const removedFrom = filters.filter((filt) => filt !== filter);
-        //filters (Current State Array) is updated with removedFrom (Constant) as its argument:
         //setFilters((prev) => [...prev, removedFrom]);
+        /*
+        const removedFrom = filters.filter((filt) => filt !== filter);
+        console.log(removedFrom);
         setFilters(removedFrom);
-        }
-        
-        
-        //For testing live:
-        //console.log(isAlreadyIncluded);
-        }
-        
-        //For testing live:
-        //console.log(isAlreadyIncluded);
         */
+        /*
+        setFilters(filters.filter((clickedFilter) => {
+          clickedFilter.id !== filter;
+          }));
+          */
+        
+        const remove = filters.filter((clickedFilt) => clickedFilt !== filter);
+        console.log(remove);
+        //setFilters((prev) => [...prev, remove]);
+        setFilters(remove);
+      };
+      
+      
+      /*
+      //For checking live:
+      console.log(isAlreadyIncluded);
+      
+      if (isAlreadyIncluded) {
+          //.filter() (Method) is used on filters (Current State Array) to go through its Elements
+          // and filter out the Element (filter (Parameter)) that has already been included:
+          //This will be used 
+          const removedFrom = filters.filter((filt) => filt !== filter);
+          //filters (Current State Array) is updated with removedFrom (Constant) as its argument:
+          //setFilters((prev) => [...prev, removedFrom]);
+          setFilters(removedFrom);
+          }
+          
+          
+          //For testing live:
+          //console.log(isAlreadyIncluded);
+          }
+          
+          //For testing live:
+          //console.log(isAlreadyIncluded);
+          */
 
-       //const isAlreadyIncluded = filters.includes(filter);
-       
-    //if/else statement: Determines whether addFilt() (EHF) or removeFilt() (EHF) is called:
-    if (isAlreadyIncluded) {
-      //if isAlreadyIncluded is False, calls addFilt() (EHF):
-      removeFilt();
-    } else {
-      //if isAlreadyIncluded is True, calls removeFilt() (EHF):
-      addFilt();
-    } 
+        //const isAlreadyIncluded = filters.includes(filter);
+        
+      //if/else statement: Determines whether addFilt() (EHF) or removeFilt() (EHF) is called:
+      if (!isAlreadyIncluded) {
+        //if isAlreadyIncluded is False, calls addFilt() (EHF):
+        addFilt();
+      } else {
+        //if isAlreadyIncluded is True, calls removeFilt() (EHF):
+        removeFilt();
+      }
+    }
   };
 
   //For live testing:

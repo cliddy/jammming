@@ -1,5 +1,5 @@
 //Step 15: Import State Hooks, Effect Hooks, & Effect Event Hooks from React:
-import { useState, useEffect, useEffectEvent } from 'react';
+import { useEffect, useEffectEvent } from 'react';
 
 //Step 33: Import this file's styles from the appropriate CSS Module & store them in styles (Object):
 import styles from '../styles/checkboxes.module.css';
@@ -28,13 +28,15 @@ function Checkboxes({ handleFilters, displayFilters, setFiltersLV, displayFilter
         const filterId = target.id;
         const filterName = target.value;
 
-        //For testing live:
-        console.log(filterId);
-        console.log(typeof(filterId));
-        
-        //For testing live:
-        console.log(filterName);
-        console.log(typeof(filterName));
+        if (filterId !== '' | filterName !== '') {
+            //For testing live:
+            console.log(filterId);
+            console.log(typeof(filterId));
+            
+            //For testing live:
+            console.log(filterName);
+            console.log(typeof(filterName));
+        }
 
         //filterId is used for filter (Parameter):
         handleFilters(filterId);
@@ -42,7 +44,9 @@ function Checkboxes({ handleFilters, displayFilters, setFiltersLV, displayFilter
     
     
     //Effect Hook for filters (A Current State Array): 
-    useEffect(() => {
+    useEffect(() => { //Works when using the additional Current State Array with an Effet_Event Hook, & Effect Hook;
+                      //however, does not work correct by itself, can add 'blanks' ('') to filters (a Current State Array),
+                      //and can 
         //Callback Function: clickHandlerWrapFilters()
         // Add/Remove Event Listeners:
         document.addEventListener('click', clickHandlerWrapFilters);
