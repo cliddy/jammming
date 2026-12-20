@@ -10,51 +10,88 @@ import keyGenerator from './keyGenerator';
 //Checkboxes Presentational Componet (PC):
 //Checkboxes (Presentational Component Function):
 //Object Destructuring (OD) is used to extract Checkboxes' Props:
-function Checkboxes({ handleFilters, displayFilters }) {
+function Checkboxes({ handleFilters, displayFilters, setFiltersLV, displayFiltersLV }) {   // displayFilters
+
+    /*
     //EffectEvent Hook:
     //Stable Callback Function:
+    */
 
-
+    
     //Step 17: 
     //handleFilters (Prop) expects a string as an argumnet; however, Event Handler Functions (EHFs) are automatically passed Event Objects (events).
-    //Before using handlFilters (Prop), it needs to be wrapped in a new EHF (clickHandlerWrap) that takes an Event Object (event) as an argument.
+    //Before using handlFilters (Prop), it needs to be wrapped in a new EHF (clickHandlerWrapFiltersFilters) that takes an Event Object (event) as an argument.
     //Object Destructuring (OD) will be used to extract target (Property) from event (Event Object).
-    //Inside clickHandlerWrap (EHF), filterId (Constant) will be set equal to target.id, making this Constant have a Data Type of string:
-    //handleFilters (Prop) will be called inside clickHandlerWrap (EHF) with filterId (Constant) as its argument: 
-    function clickHandlerWrap({ target }) { //({ target })
+    //Inside clickHandlerWrapFiltersFilters (EHF), filterId (Constant) will be set equal to target.id, making this Constant have a Data Type of string:
+    //handleFilters (Prop) will be called inside clickHandlerWrapFiltersFilters (EHF) with filterId (Constant) as its argument: 
+    function clickHandlerWrapFilters({ target }) { //({ target })
         const filterId = target.id;
         const filterName = target.value;
 
         //For testing live:
         console.log(filterId);
         console.log(typeof(filterId));
+        
+        //For testing live:
+        console.log(filterName);
+        console.log(typeof(filterName));
 
         //filterId is used for filter (Parameter):
         handleFilters(filterId);
     }
     
     
-    //Effect Hook: 
+    //Effect Hook for filters (A Current State Array): 
     useEffect(() => {
-        document.addEventListener('click', clickHandlerWrap);
-        return () => document.removeEventListener('click', clickHandlerWrap);
-    }, []); //[filters]
+        //Callback Function: clickHandlerWrapFilters()
+        // Add/Remove Event Listeners:
+        document.addEventListener('click', clickHandlerWrapFilters);
+        return () => document.removeEventListener('click', clickHandlerWrapFilters);
+    }, [clickHandlerWrapFilters]); //[filters]
     
-    document.get
+
+    //getLV (Stable Callback Function). React updates Stable Callback Functions internally,
+    //so when they run, they always receive the Latest Value (LV) (in this case the Latest Value (LV) of filters (A Current State Array)):
+    //getLV uses an Effect_Event Hook:
+    const getLV = useEffectEvent(() => {
+        setFiltersLV(displayFilters);
+    });
+
+    /*
+    //EHF for getLV (Stable Callback Function):
+    function getLV() {
+        getLV();
+    }
+    */
+
+    //Effect Hook for Effect_Event Hook; used for filtersLV (A Current State Array):
+    useEffect(() => {
+        //Callback Function:
+        getLV();
+        // Add/Remove Event Listener:
+        document.addEventListener('click', getLV);
+        return () => document.removeEventListener('click', getLV);
+    }, []); // <-- Effect Hooks for Effect_Event Hooks should only be set up once; therefore, the Dependency Array is an Empty Array.
+    
+    //document.get
+
     //EHF:
     const handleSubmit = (event) => {
         event.preventDefault();
-    }
+    };
 
     //
     //console.log(displayFilters);
+
+    //For testing live:
+    console.log(`Filters Selected: ${displayFiltersLV}`);
 
     //JSX:
     return (
         <>
             <div>
-                {/*Step 19: Form for checkboxes: */} {/* onClick={clickHandlerWrap} */}
-                <form className='inputs' onSubmit={handleSubmit} onClick={clickHandlerWrap}> {/*onChange={clickHandler} onChange Attribute applies whenever there is a change to the Element it is an Attribute to */}
+                {/*Step 19: Form for checkboxes: */} {/* onClick={clickHandlerWrapFilters}  onClick={getLV} */} 
+                <form className='inputs' onSubmit={handleSubmit} onChange={clickHandlerWrapFilters}> {/*onChange={clickHandler} onChange Attribute applies whenever there is a change to the Element it is an Attribute to */}
                     {/*Step 22: checkboxes: */}
                     <input id="songs" type="checkbox" name="cheBox" value="songNameData" ></input>
                     <label htmlFor="songs">Song Name</label>
@@ -75,7 +112,7 @@ function Checkboxes({ handleFilters, displayFilters }) {
                     {/*Step 34: styles (Object) is applied with the className Attribute; to access selectors (in this case <ul>), use dot notation: */}
                     <ul className={styles.ul}> {/*onChange={clickHandler} */}
                         {/*Step 32: .map() (Method) is used to render a list item for each selectedFilt (selected filter) from disFilts (Current State Array): */}
-                        {displayFilters.map(selectedFilt => (
+                        {displayFiltersLV.map(selectedFilt => (
                             <li key={keyGenerator()}>{selectedFilt}</li> 
                         ))}
                     </ul>

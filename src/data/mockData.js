@@ -68,7 +68,7 @@ mockDatasProperties.forEach(property => {
    
 //For testing in the terminal:
 //console.log(mockData);
-console.log(mockData);
+//console.log(mockData);
 
 // console.log(mockData.songData);
 // console.log(mockData.songData.id);
