@@ -11,21 +11,62 @@ const {genreName} = mockData;
 */
 //delete mockData.alias; <--Not Needed/Incorrect Usage.
 
-console.log(mockData);
+//Testing in the terminal:
+//console.log(mockData);
 
-//On this part (12/29/26 9_28PM):
-  const nameDataProperties = [];
-  Object.groupBy(mockData, ({ id }) => idProperties.push(id));
-  console.log(idProperties);
+//On this part (12/20/26 3_10AM):
 
+//const partialKey = "names_";
+
+//Grouping name Properties from mockData (Object) to dataProperties (Array):
+const dataProperties = [];
+Object.groupBy(mockData, ({ data }) => dataProperties.push(data));
+//console.log(dataProperties);
+
+/*
+const dataArrShift = dataProperties.shift();
+console.log(dataArrShift);
+*/
+
+/*
+dataProperties.forEach((elem) => {
+
+});
+*/
+
+//Individual Data Arrays (Arrays for each Object's data Properties):
+const songNames = dataProperties[0];
+const artistNames = dataProperties[1];
+const albumNames = dataProperties[2];
+const genreNames = dataProperties[3];
+
+//For testing in the terminal:
+//console.log(songNames);
+
+/*
+const nameKeyProperties = [];
+for (const [key, value] of dataProperties) {
+    nameKeyProperties.push(`${key}: ${value}`);
+}
+console.log(nameKeyProperties);
+*/
+/*
+const partialKey = "name_";
+
+const filteredNames = Object.fromEntries(
+    Object.entries(mockData).filter(([key]) => key.includes(partialKey))
+);
+
+console.log(filteredNames);
+*/
 
 //New Step 6: Assigning mockData's (Object) properties to constants:
-const songs = mockData[0].songNameData;
+//const songs = mockData[0].songNameData;
 // const artists = mockData.artistNames;
 // const albums = mockData.albumNames;
 // const genres = mockData.genreNames;
 
-console.log(songs);
+//console.log(songs);
 
 /*
 //Alternative New Step 6: Assigning mockData (Object) properties to constants:
@@ -39,13 +80,13 @@ const genres = keyPropertyNames[3];
 //Step 7: Array of Objects (Song Data):
 const songResults = [];
 
-/*
+
 //Step 9: Length of Arrays:
-const songArrLen = songs.length;
-const artistArrLen = artists.length;
-const albumArrLen = albums.length;
-const genreArrLen = genres.length;
-*/
+const songArrLen = songNames.length;
+const artistArrLen = artistNames.length;
+const albumArrLen = albumNames.length;
+const genreArrLen = genreNames.length;
+
 
 /*
 //Alternative Step 9: Length of Arrays:
@@ -61,10 +102,10 @@ const genreArrLen = keyPropertyNames[3].length;
 function songData() { //With Alternative Steps 6 & 9: songData() (Function) outputs an Array of the Key Properties of mockData (Object):
     for (let i = 0; i < songArrLen; i ++) {
         const seperateData = {
-            song: songs[i],
-            artist: artists[i],
-            album: albums[i],
-            genre: genres[i]
+            song: songNames[i],
+            artist: artistNames[i],
+            album: albumNames[i],
+            genre: genreNames[i]
         };
     //Pushes the seperated data (Objects) to songResults (Array):
     songResults.push(seperateData);

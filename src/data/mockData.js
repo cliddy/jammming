@@ -18,22 +18,22 @@ const mockData = {
 const mockData = [ //typeof is saying mockData is an Object, not an Array of Objects.
     {
         id: 'songs', //Array id
-        songNameData: ['sN1', 'sN2', 'sN3', 'sN4', 'sN5', 'sN6', 'sN7', 'sN8'] //Song Names
+        data: ['sN1', 'sN2', 'sN3', 'sN4', 'sN5', 'sN6', 'sN7', 'sN8'] //Song Names
     },
     
     { 
         id: 'artists', //Array id
-        artistNameData: ['artN1', 'artN2', 'artN3', 'artN4', 'artN5', 'artN6', 'artN7', 'artN8'] //Artist Names
+        data: ['artN1', 'artN2', 'artN3', 'artN4', 'artN5', 'artN6', 'artN7', 'artN8'] //Artist Names
     },
     
     { 
         id: 'albums', //Array id
-        albumNameData: ['albN1', 'albN2', 'albN3', 'albN4', 'albN5', 'albN6', 'albN7', 'albN8'] //Album Names
+        data: ['albN1', 'albN2', 'albN3', 'albN4', 'albN5', 'albN6', 'albN7', 'albN8'] //Album Names
     },
     
-    { 
+    {
         id: 'genres', //Array id
-        genreNameData: ['Rock', 'Rap', 'Jazz', 'Pop', 'Blues', 'Classical', 'Alternative', 'Country'] //Genre Names
+        data: ['Rock', 'Rap', 'Jazz', 'Pop', 'Blues', 'Classical', 'Alternative', 'Country'] //Genre Names
     }
 ];
 
